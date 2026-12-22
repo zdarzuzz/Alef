@@ -238,7 +238,7 @@ function pose(t, play) {
   };
 }
 // Map skin tones once, before the first frame. Preserve the embroidered cuff and alpha.
-function cobaltHand(source) {
+function pastelHand(source) {
   const layer = document.createElement('canvas');
   const w = layer.width = source.naturalWidth;
   const h = layer.height = source.naturalHeight;
@@ -261,12 +261,13 @@ function cobaltHand(source) {
       const skin = clamp((1.224 - y / h - 0.64 * x / w) * 55);
       if (!skin) continue;
       const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
-      const light = clamp((0.26 * r + 0.61 * g + 0.13 * b - 28) / 170);
-      const gold = clamp((r - b - 3) / 48) * clamp((r - g - 4) / 20);
-      const glint = Math.pow(light, 4);
-      const red = mixTone(5 + 32 * light + 105 * glint, 166 + 115 * light, gold);
-      const green = mixTone(13 + 74 * light + 80 * glint, 76 + 136 * light, gold);
-      const blue = mixTone(36 + 143 * light + 52 * glint, 17 + 97 * light, gold);
+      // Keep the original watercolour highlights and warm flecks on the skin.
+      const light = 0.26 * r + 0.61 * g + 0.13 * b;
+      const warm = clamp((r - b + 8) / 58);
+      const mid = Math.sin(Math.PI * light / 255);
+      const red = mixTone(light + 4 * mid, r, warm);
+      const green = mixTone(light + 6 * mid, g + 10 * mid, warm);
+      const blue = mixTone(light + 28 * mid, b + 5 * mid, warm);
       pixels[i] = mixTone(r, red, skin);
       pixels[i + 1] = mixTone(g, green, skin);
       pixels[i + 2] = mixTone(b, blue, skin);
@@ -569,7 +570,7 @@ window.addEventListener('resize', resize);
       ].map(load),
     );
     [scene, hand, reflection] = loaded;
-    hand = cobaltHand(hand);
+    hand = pastelHand(hand);
     frames = loaded.slice(3);
     renderer = initRenderer();
     resize();
