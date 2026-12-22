@@ -237,6 +237,44 @@ function pose(t, play) {
     curtain: CONFIG.curtainTimes.map(([a, b]) => (play ? phase(t, a, b) : 0)),
   };
 }
+// Map skin tones once, before the first frame. Preserve the embroidered cuff and alpha.
+function cobaltHand(source) {
+  const layer = document.createElement('canvas');
+  const w = layer.width = source.naturalWidth;
+  const h = layer.height = source.naturalHeight;
+  const brush = layer.getContext('2d');
+  brush.drawImage(source, 0, 0);
+  let frame;
+  try {
+    frame = brush.getImageData(0, 0, w, h);
+  } catch (error) {
+    // Local file previews can block pixel reads. Keep the original artwork visible.
+    if (error.name === 'SecurityError') return source;
+    throw error;
+  }
+  const pixels = frame.data;
+  const mixTone = (a, b, amount) => a + (b - a) * amount;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = 4 * (y * w + x);
+      if (!pixels[i + 3]) continue;
+      const skin = clamp((1.224 - y / h - 0.64 * x / w) * 55);
+      if (!skin) continue;
+      const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+      const light = clamp((0.26 * r + 0.61 * g + 0.13 * b - 28) / 170);
+      const gold = clamp((r - b - 3) / 48) * clamp((r - g - 4) / 20);
+      const glint = Math.pow(light, 4);
+      const red = mixTone(5 + 32 * light + 105 * glint, 166 + 115 * light, gold);
+      const green = mixTone(13 + 74 * light + 80 * glint, 76 + 136 * light, gold);
+      const blue = mixTone(36 + 143 * light + 52 * glint, 17 + 97 * light, gold);
+      pixels[i] = mixTone(r, red, skin);
+      pixels[i + 1] = mixTone(g, green, skin);
+      pixels[i + 2] = mixTone(b, blue, skin);
+    }
+  }
+  brush.putImageData(frame, 0, 0);
+  return layer;
+}
 function compose(p) {
   const key = [
     p.ma.toFixed(2),
@@ -274,10 +312,7 @@ function compose(p) {
   if (p.visible)
     transform(p.ha, () => {
       const { x, y, size } = CONFIG.hand;
-      ctx.save();
-      ctx.filter = 'saturate(2.4) brightness(.78) hue-rotate(-8deg)';
       ctx.drawImage(hand, x, y, size, size);
-      ctx.restore();
     });
   return true;
 }
@@ -534,6 +569,7 @@ window.addEventListener('resize', resize);
       ].map(load),
     );
     [scene, hand, reflection] = loaded;
+    hand = cobaltHand(hand);
     frames = loaded.slice(3);
     renderer = initRenderer();
     resize();
