@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024">
+<defs>
+<radialGradient id="drop" cx=".4" cy=".68" r=".55"><stop stop-color="#bed9f7" stop-opacity=".08"/><stop offset=".56" stop-color="#586383" stop-opacity=".24"/><stop offset=".86" stop-color="#171633" stop-opacity=".56"/><stop offset="1" stop-color="#8cacd1" stop-opacity=".38"/></radialGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#fffbca"/><stop offset=".4" stop-color="#b0dafa" stop-opacity=".24"/><stop offset=".9" stop-color="#756892"/><stop offset="1" stop-color="#fff8dc"/></linearGradient>
+<filter id="blur" x="-60%" width="220%" y="-70%" height="240%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs><g transform="translate(400 520)" stroke-linecap="round" fill="none">
+<path d="M161 55Q163 66 158 82" stroke="#291b36" opacity=".32" stroke-width="18" filter="url(#blur)"/><path d="M161 55Q163 66 158 82" stroke="#b6ccee" opacity=".25" stroke-width="14"/><path d="M161 55Q163 66 158 82" transform="translate(-6 0)" stroke="#fff6e5" stroke-dasharray="9 2 12 5 22 4 2 9" stroke-width="1.6" opacity=".88"/><path d="M161 55Q163 66 158 82" transform="translate(6 0)" stroke="#dfecff" stroke-width="1.3" opacity=".5"/>
+<path d="M88 44Q142 59 218 53" stroke="#fff3d1" opacity=".78" stroke-width="1.7" stroke-dasharray="21 5 9 3"/>
+<path d="M144 54C159 55 175 50 188 54Q174 61 176 77C178 89 178 105 166 110C154 116 141 107 142 95C143 81 160 68 144 54Z" fill="#121837" transform="translate(2 4)" filter="url(#blur)" opacity=".3"/>
+<path d="M144 54C159 55 175 50 188 54Q174 61 176 77C178 89 178 105 166 110C154 116 141 107 142 95C143 81 160 68 144 54Z" fill="url(#drop)" stroke="url(#edge)" stroke-width="1.6"/>
+<path d="M156 58L166 55M148 94Q148 88 155 82M152 92L154 89" stroke="#bce7fc" stroke-width="5" filter="url(#blur)"/>
+<path d="M156 58L166 55M148 94Q148 88 155 82M152 92L154 89" stroke="#fffde9" stroke-width="2.6"/>
+<path d="M146 103Q153 116 168 108L173 102" stroke="#fcd096" stroke-width="4.5" filter="url(#blur)"/>
+<path d="M146 103Q153 116 168 108L173 102" stroke="#fff6c8" stroke-width="1.5"/></g></svg>

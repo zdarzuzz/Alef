@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024">
+<defs>
+<radialGradient id="drop" cx=".4" cy=".68" r=".55"><stop stop-color="#bed9f7" stop-opacity=".08"/><stop offset=".56" stop-color="#586383" stop-opacity=".24"/><stop offset=".86" stop-color="#171633" stop-opacity=".56"/><stop offset="1" stop-color="#8cacd1" stop-opacity=".38"/></radialGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#fffbca"/><stop offset=".4" stop-color="#b0dafa" stop-opacity=".24"/><stop offset=".9" stop-color="#756892"/><stop offset="1" stop-color="#fff8dc"/></linearGradient>
+<filter id="blur" x="-60%" width="220%" y="-70%" height="240%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs><g transform="translate(400 520)" stroke-linecap="round" fill="none">
+
+<path d="M88 44Q142 59 218 53" stroke="#fff3d1" opacity=".78" stroke-width="1.7" stroke-dasharray="21 5 9 3"/>
+<path d="M96 46Q128 53 163 53L221 52Q193 56 173 56Q127 55 96 46Z" fill="#121837" transform="translate(2 4)" filter="url(#blur)" opacity=".3"/>
+<path d="M96 46Q128 53 163 53L221 52Q193 56 173 56Q127 55 96 46Z" fill="url(#drop)" stroke="url(#edge)" stroke-width="1.6"/>
+<path d="M118 51L143 53M156 54L181 54M198 53L207 53" stroke="#bce7fc" stroke-width="5" filter="url(#blur)"/>
+<path d="M118 51L143 53M156 54L181 54M198 53L207 53" stroke="#fffde9" stroke-width="2.6"/>
+<path d="M148 55Q165 57 189 55" stroke="#fcd096" stroke-width="4.5" filter="url(#blur)"/>
+<path d="M148 55Q165 57 189 55" stroke="#fff6c8" stroke-width="1.5"/></g></svg>

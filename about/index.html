@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Нами · Семь воспоминаний</title>
+  <link rel="stylesheet" href="../css/about.css" />
+  <main>
+    <section aria-label="Бумажный театр">
+      <div id="set"></div>
+      <canvas width="1536" height="1024" id="film" hidden aria-hidden="true"></canvas>
+      <div id="sprite" hidden aria-hidden="true"></div>
+      <button id="hit" disabled></button
+      ><svg id="outline" viewBox="0 0 1536 1024" aria-hidden="true"><path id="edge" /></svg>
+    </section>
+    <article hidden>
+      <div id="copy" aria-live="polite"></div>
+      <footer>
+        <button id="prev" aria-label="Предыдущая страница записки">‹</button>
+        <span id="count"></span>
+        <button id="more" aria-label="Продолжить чтение записки">›</button>
+        <button id="reveal" hidden>Показать</button>
+        <button
+          id="lamp"
+          aria-controls="copy"
+          aria-expanded="false"
+          aria-label="Подсказка"
+          title="Подсказка"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 16c0-3-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4-3 7ZM9.7 19h4.6M11 22h2M2 8h1m18 0h1M4 2l1 1m14 0 1-1M12 16v-5l-2-2m2 2 2-2"
+            />
+          </svg>
+        </button>
+      </footer>
+    </article>
+  </main>
+  <dialog id="intro" aria-labelledby="welcome">
+    <small>NAMI　✦　01 — 07</small>
+    <h2 id="welcome">Как читать историю</h2>
+    <p>
+      В каждой сцене спрятан предмет. Найди его и нажми, чтобы открыть следующее воспоминание
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12Q12 11 22 12Q17 10 15 6M22 12Q17 14 15 18" /></svg
+      >.
+    </p>
+    <p>Коснись рисунка, чтобы оживить сцену.</p>
+    <p>
+      Если нужна подсказка, нажми на лампочку
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 16C9 13 6 13 6 9A6 6 0 0 1 18 9C18 13 15 13 15 16ZM10 19H14M11 22H13M12 1V0M2 9H4M20 9H22M12 16V11L10 9M12 11L14 9"
+        />
+      </svg>
+      внизу записки.
+    </p>
+    <button autofocus>Начать историю</button>
+  </dialog>
+  <dialog id="end">
+    <h2>Карта на коже</h2>
+    <p>«Возможно, однажды один из моих рассветов окажется и у тебя».</p>
+    <button>Читать заново</button>
+  </dialog>
+  <script src="../js/about.js"></script>
+</html>

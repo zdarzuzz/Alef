@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Нами — Лавка света</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/adaptive.css" />
+  </head>
+  <body class="loading">
+    <div id="opening">
+      <iframe id="film" src="intro/index.html" title="Пролог Нами"></iframe
+      ><button class="go" id="bypass">Пропустить</button>
+    </div>
+    <svg aria-hidden="true" width="0" height="0" data-art="svg-defs">
+      <defs>
+        <filter id="ink" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".39"
+            numOctaves="3"
+            seed="23"
+            result="tooth"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="tooth"
+            scale="1.65"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="press"
+          />
+          <feColorMatrix
+            in="tooth"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.65 0 0 0 1.91"
+            result="flecks"
+          />
+          <feComposite in="press" in2="flecks" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+    <header>
+      <div class="signature">
+        <a href="#home" aria-label="Nami — главная"
+          ><svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" fill="none" />
+            <text x="32" y="45" text-anchor="middle" fill="currentColor">N</text>
+          </svg></a
+        ><button type="button" id="music" title="Звук" aria-label="Выключить звук" aria-pressed="true">
+          <svg viewBox="0 0 36 32">
+            <path d="M14 24V7L30 3V21M14 12L30 8" />
+            <ellipse cx="9" cy="25" rx="5" ry="3.5" />
+            <ellipse cx="25" cy="22" rx="5" ry="3.5" />
+            <path class="muted" d="M3 3L33 30" />
+          </svg>
+        </button>
+      </div>
+      <nav>
+        <button type="button" class="go" data-go="home">Главная</button
+        ><button type="button" class="go" data-go="market">Маркет</button
+        ><button type="button" class="go" data-go="studio">Мастерская</button
+        ><button type="button" class="go" data-go="atlas">Атлас</button
+        ><button type="button" class="go" data-go="about">О Нами</button>
+      </nav>
+      <button class="bag" data-action="cart" aria-label="Открыть корзину">
+        <svg viewBox="0 0 32 32"><path d="M6 10H26L28 29H4ZM11 13V8a5 5 0 0 1 10 0V13" /></svg
+        ><span id="count">0</span>
+      </button>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="dawn">
+        <div class="stage">
+          <i class="wind"></i><i class="wind second"></i>
+          <img class="distance" src="media/dawn.jpg" alt="" />
+          <img class="palm" src="media/hand.png" alt="" /><i
+            aria-hidden="true"
+            class="pendant"
+            data-art="hanging-1"
+          ></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-2"></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-3"></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-4"></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-5"></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-6"></i
+          ><i aria-hidden="true" class="pendant" data-art="hanging-7"></i
+          ><i class="pendant" data-art="hanging-8"></i><i class="pendant" data-art="hanging-9"></i
+          ><i class="pendant" data-art="hanging-10"></i><i class="pendant" data-art="hanging-11"></i
+          ><i class="pendant" data-art="hanging-12"></i>
+          <div class="panorama">
+            <img src="media/hero.webp" alt="" /><canvas width="480" height="480" id="sun"></canvas>
+          </div>
+          <button
+            class="touch"
+            data-action="detail"
+            data-item="0"
+            aria-label="Рассмотреть Первый рассвет"
+          ></button>
+          <img class="wings" src="media/wings.png" alt="" />
+        </div>
+        <div class="copy">
+          <h1 id="dawn">Рассвет<br /><i>в ладонях</i></h1>
+          <p>Пока город спал, я поймала лучи первого солнца у подножия дюн.</p>
+          <button class="primary" data-action="detail" data-item="0">Открыть Алеф</button>
+        </div>
+      </section>
+      <section class="block selection">
+        <div class="moth" aria-hidden="true"></div>
+        <div class="row"><h2>Три оттенка света</h2></div>
+        <div class="show">
+          <div class="grid" id="picks"></div>
+          <i class="drape a"></i><i class="drape b"></i>
+        </div>
+        <div class="visits">
+          <button class="go" data-go="market">Весь маркет</button
+          ><button class="go" data-go="studio">Создать свой Алеф</button>
+        </div>
+      </section>
+      <div class="night">
+        <section class="diary" aria-label="Дневник Нами">
+          <div class="print">
+            <span class="ribbon" aria-hidden="true"></span
+            ><img id="memory" src="media/journal.jpg" alt="Нами и фенек идут по лунным дюнам" />
+          </div>
+          <div class="entry">
+            <div aria-live="polite">
+              <h2 id="chapter">Ночной попутчик</h2>
+              <p id="quote">
+                За последней дюной ко мне пристал фенек. Стоило мне остановиться, он тоже замирал.
+                До самого города нас было трое — я, он и луна.
+              </p>
+            </div>
+            <div class="leaf">
+              <button aria-label="Предыдущая запись" data-action="turn" data-item="-1">
+                <svg viewBox="0 0 42 18"><path d="M40 9H2Q10 7 14 1M2 9Q10 11 14 17" /></svg></button
+              ><span id="number">01 / 03</span
+              ><button aria-label="Следующая запись" data-action="turn" data-item="1">
+                <svg viewBox="0 0 42 18"><path d="M2 9H40Q32 7 28 1M40 9Q32 11 28 17" /></svg>
+              </button>
+            </div>
+            <button type="button" class="go" data-go="about">Узнать историю Нами</button>
+          </div>
+        </section>
+      </div>
+      <section class="guide block">
+        <div>
+          <h2>О свете <br />за стеклом</h2>
+          <img class="kit" src="media/kit.png" alt="Компас Нами, золотая птица и звёздная карта" />
+        </div>
+        <div>
+          <details open>
+            <summary>Что такое Алеф?</summary>
+            <p>
+              Это стеклянный шар, в котором остаётся свет одного мгновения. В одном Алефе до сих пор
+              занимается рассвет, в другом над горами вспыхивает гроза.
+            </p>
+          </details>
+          <details>
+            <summary>Как выбрать свой свет?</summary>
+            <p>
+              Если трудно проснуться, попробуй тёплый «Первый рассвет». Для работы у окна подойдёт
+              прохладная «Тень оазиса», а для тихого вечера — «Лунная тропа».
+            </p>
+            <button type="button" class="go" data-go="market">Сравнить Алефы</button>
+          </details>
+          <details>
+            <summary>На сколько хватит света?</summary>
+            <p>
+              На этикетке указаны оставшиеся часы свечения и полный запас. Например, «48 из 60» означает,
+              что внутри ещё 48 часов света. Если включать его на час в день, хватит на 48 вечеров.
+            </p>
+          </details>
+          <details>
+            <summary>Как долго можно хранить Алеф?</summary>
+            <p>
+              У каждого шара свой срок. Даже если ты бережёшь свет для особенного случая, загляни
+              в строку «Использовать до» на прилавке. У будущего улова срок указан в месяцах.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="relics">
+        <h2>Архив исчезнувшего света</h2>
+        <p>Эти Алефы уже погасли. Коснись стекла, чтобы на мгновение вернуть свет.</p>
+        <div id="relicList" tabindex="0" aria-label="Листать архив стрелками"></div>
+        <p id="echo" aria-live="polite">В моей лавке есть полка, с которой я ничего не продаю.</p>
+        <button class="go" data-go="atlas">Развернуть атлас</button>
+      </section>
+      <section class="news">
+        <div class="selfie" role="img" aria-label="Нами с фенеком на закате"></div>
+        <div class="report">
+          <h2>Где сейчас Нами?</h2>
+          <p>Я в Айт-Бен-Хадду. Завтра мы с фенеком уходим в горы. Успею поймать ещё один закат.</p>
+          <button class="locator" data-go="atlas" aria-label="Айт-Бен-Хадду на карте">
+            <img src="media/map.jpg" alt="" /><i></i>
+          </button>
+          <h3>«Медные крыши»</h3>
+          <p>Лимитированная серия · <span id="limitedPrice"></span></p>
+          <time id="clock"></time>
+          <button class="link" id="limited" data-action="detail" data-item="9">
+            Оформить предзаказ
+          </button>
+        </div>
+      </section>
+    </main>
+    <main id="studio" hidden>
+      <section class="desk">
+        <h1>Мастерская света</h1>
+        <div class="instrument">
+          <div class="vessel">
+            <img src="media/glass.png" alt="Пустой Алеф" id="glass" /><canvas
+              hidden
+              id="brew"
+              width="480"
+              height="480"
+              aria-label="Твой Алеф"
+            ></canvas>
+          </div>
+          <div id="controls"></div>
+        </div>
+        <div class="studioEnd">
+          <div id="summary" aria-live="polite">Выбери оттенок, чтобы наполнить шар светом</div>
+          <div class="visits">
+            <button class="go" id="reset" aria-label="Начать заново" title="Начать заново">↺</button
+            ><button class="go" id="commission">Заказать экспедицию</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="atlas" hidden>
+      <section class="cartography">
+        <h1>Атлас пойманного света</h1>
+        <div class="map">
+          <img src="media/map.jpg" alt="Бумажная карта путешествий Нами по Сахаре" /><canvas
+            id="weather"
+            aria-hidden="true"
+          ></canvas
+          ><img hidden id="plate" src="media/clean.jpg" alt="" /><img
+            hidden
+            id="steps"
+            src="media/walk.png"
+            alt=""
+          />
+          <div id="marks"></div>
+          <div hidden id="dispatch" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <main id="market" hidden>
+      <section class="stall">
+        <i class="tableSilk"></i><i class="rugs"></i>
+        <h1>Маркет</h1>
+        <i class="tassel"></i><i class="tassel opposite"></i><i class="lamp left"></i
+        ><i class="lamp right"></i><i class="fringe left"></i><i class="fringe right"></i>
+      </section>
+      <section class="block catalog">
+        <div class="filters">
+          <button data-f="all">Все Алефы</button><button data-f="ready">В наличии</button
+          ><button data-f="wait">Предзаказ</button>
+        </div>
+        <div class="grid" id="goods" aria-live="polite"></div>
+      </section>
+      <section class="invite">
+        <div>
+          <h2>Свет на заказ</h2>
+          <p>
+            Каким ты помнишь тот вечер? Подбери оттенок и движение света, а я найду место, где его можно
+            поймать.
+          </p>
+          <button class="go" data-go="studio">В мастерскую</button>
+        </div>
+      </section>
+    </main>
+    <main hidden id="about"><iframe title="Семь воспоминаний Нами"></iframe></main>
+
+    <dialog>
+      <button class="close" aria-label="Закрыть" type="button">×</button>
+      <div id="content"></div>
+    </dialog>
+    <script src="js/music.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/workshop.js"></script>
+    <script src="js/atlas.js"></script>
+    <script src="js/curtains.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

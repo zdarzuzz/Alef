@@ -1,0 +1,108 @@
+.primary,
+.buy {
+  transition: background 0.2s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage .wings,
+  .stage .distance {
+    transition: translate 0.5s ease-out;
+  }
+  .hero:has(.pause[aria-label='Пауза']) .charm {
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from {
+      transform: rotate(-5deg);
+    }
+    to {
+      transform: rotate(6deg);
+    }
+  }
+}
+#home .copy .primary,
+.go,
+#back,
+.news .link,
+.buy,
+.primary,
+.filters button,
+.leaf button,
+dialog .link {
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s,
+    filter 0.16s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:has(.pause[aria-label='Пауза']) .pendant {
+    animation: drift 5s ease-in-out infinite alternate;
+    animation-delay: var(--d);
+  }
+}
+.wind {
+  animation: breeze 2.3s steps(19) infinite alternate;
+}
+.wind.second {
+  animation-delay: -1.7s;
+}
+@keyframes breeze {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+.still .wind {
+  animation-play-state: paused;
+}
+.tassel {
+  animation: silk 2.4s steps(20) infinite alternate;
+}
+.tassel.opposite {
+  animation-delay: -2.8s;
+}
+@keyframes silk {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+#controls button {
+  animation: arrive 0.45s steps(5) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wind,
+  .tassel,
+  #controls button,
+  .pose5 {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .pendant {
+    animation: drift 4s steps(34) var(--d) infinite alternate;
+  }
+}
+.drape {
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drape {
+    transition: none !important;
+  }
+}
+body header nav button.go:after {
+  transition: transform 0.25s;
+}
+body .drape {
+  transition: transform 1.65s cubic-bezier(0.32, 0.02, 0.18, 1);
+}
